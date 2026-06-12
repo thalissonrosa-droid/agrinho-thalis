@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Reset e Cores Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-agro: #2d6a4f;
+            --verde-claro: #52b788;
+            --palha: #f4f1de;
+            --texto-escuro: #2b2d42;
+            --branco: #ffffff;
+        }
+
+        body {
+            background-color: var(--palha);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Menu */
+        header {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        header h1 span {
+            color: var(--verde-claro);
+        }
+
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Hero Section (Destaque Principal) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .btn {
+            background-color: var(--verde-claro);
+            color: var(--verde-escuro);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--branco);
+            color: var(--verde-agro);
+        }
+
+        /* Conteúdo Principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--verde-escuro);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--verde-claro);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Três Pilares (Cards) */
+        .pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--branco);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--verde-agro);
+            margin-bottom: 1rem;
+        }
+
+        /* Seção Sobre/Destaque Lateral */
+        .sobre-agro {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            background-color: var(--branco);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .sobre-texto {
+            flex: 1;
+            min-widh: 300px;
+        }
+
+        .sobre-texto p {
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .sobre-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            header { flex-direction: column; gap: 1rem; text-align: center; }
+            nav a { margin: 0 0.75rem; }
+            .sobre-agro { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>Agro<span>Forte</span></h1>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#pilares">Pilares</a>
+            <a href="#sobre">Inovação</a>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero" id="inicio">
+        <h2>Agro Forte, Futuro Sustentável</h2>
+        <p>Unindo a força da produção no campo à preservação ambiental através da tecnologia e responsabilidade socioambiental.</p>
+        <a href="#sobre" class="btn">Conheça Nossos Pilares</a>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        
+        <!-- Seção de Pilares -->
+        <h2 class="section-title" id="pilares">O Compromisso do Campo</h2>
+        <div class="pilares">
+            <div class="card">
+                <div class="card-icon">🌱</div>
+                <h3>Produção Consciente</h3>
+                <p>Práticas de manejo que protegem o solo, conservam os recursos hídricos e garantem a biodiversidade da nossa terra.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Tecnologia Verde</h3>
+                <p>Uso de inteligência artificial, drones e agricultura de precisão para otimizar insumos e reduzir a pegada de carbono.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Alimento Seguro</h3>
+                <p>Garantia de abastecimento global com responsabilidade social, valorizando as famílias camponesas e a rastreabilidade do produto.</p>
+            </div>
+        </div>
+
+        <!-- Seção Detalhada -->
+        <div class="sobre-agro" id="sobre">
+            <div class="sobre-texto">
+                <h2 style="color: var(--verde-escuro); margin-bottom: 1rem;">A Nova Era do Agronegócio</h2>
+                <p>O conceito de um **Agro Forte** já não se mede apenas por recordes de safra, mas pela eficiência e legado deixado para as próximas gerações. Produtividade e sustentabilidade hoje caminham de mãos dadas.</p>
+                <p>Com técnicas como a ILPF (Integração Lavoura-Pecuária-Floresta) e o uso de bioinsumos, o Brasil lidera a transformação para uma economia de baixo carbono, provando que é possível alimentar o mundo e proteger o planeta ao mesmo tempo.</p>
+            </div>
+            <div class="sobre-img">
+                <!-- Imagem ilustrativa de alta qualidade -->
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80" alt="Plantação sustentável e tecnologia">
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Agro Forte, Futuro Sustentável. Todos os direitos reservados.</p>
+        <p style="margin-top: 0.5rem; color: var(--verde-claro); font-size: 0.8rem;">Tecnologia aliada à terra.</p>
+    </footer>
+
+</body>
+</html>
